@@ -6,7 +6,6 @@ A minimal, fast Neovim configuration built on [lazy.nvim](https://github.com/fol
 
 [![Neovim](https://img.shields.io/badge/Neovim-0.11%2B-57A143?logo=neovim&logoColor=white)](https://neovim.io)
 [![Lua](https://img.shields.io/badge/Lua-2C2D72?logo=lua&logoColor=white)](https://www.lua.org)
-[![lint](https://github.com/0xPayne/nvim/actions/workflows/lint.yml/badge.svg)](https://github.com/0xPayne/nvim/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 <!-- Add a screenshot: save it as assets/screenshot.png and uncomment the line below -->
