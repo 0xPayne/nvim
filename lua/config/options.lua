@@ -10,4 +10,3 @@ vim.o.wildignore = vim.o.wildignore .. ",.DS_Store"
 
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
-
