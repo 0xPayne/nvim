@@ -1,18 +1,19 @@
 vim.g.mapleader = " "
 
--- Copy
-vim.api.nvim_set_keymap('v', '<C-c>', '"+y', { noremap = true, silent = true })
+local map = vim.keymap.set
 
--- Keymaps
+-- Clipboard
+map("v", "<C-c>", '"+y', { silent = true, desc = "Copy to system clipboard" })
+
 -- Oil
-vim.keymap.set("n", "<leader>cd", vim.cmd.Oil)
+map("n", "<leader>cd", vim.cmd.Oil, { desc = "Open Oil file explorer" })
 
--- ZshFloat
-vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>")
-vim.keymap.set("n", "<leader>tt", vim.cmd.ZshFloat)
+-- Floating terminal
+map("t", "<esc><esc>", "<c-\\><c-n>", { desc = "Exit terminal mode" })
+map("n", "<leader>tt", vim.cmd.ZshFloat, { desc = "Toggle floating terminal" })
 
--- VimTex
-vim.keymap.set("n", "<leader>lat", ":VimtexCompile<CR>", { noremap = true, silent = true })
+-- VimTeX
+map("n", "<leader>lat", "<cmd>VimtexCompile<cr>", { silent = true, desc = "VimTeX compile & view" })
 
--- SpellCheck
-vim.keymap.set("n", "<leader>ss", ":set spell!<cr>")
+-- Spell check
+map("n", "<leader>ss", "<cmd>set spell!<cr>", { desc = "Toggle spell check" })

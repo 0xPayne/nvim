@@ -1,92 +1,198 @@
-# Neovim Configuration
+<div align="center">
 
-This requires [Neovim 0.9+](https://neovim.io/).
+# nvim
+
+A minimal, fast Neovim configuration built on [lazy.nvim](https://github.com/folke/lazy.nvim).
+
+[![Neovim](https://img.shields.io/badge/Neovim-0.11%2B-57A143?logo=neovim&logoColor=white)](https://neovim.io)
+[![Lua](https://img.shields.io/badge/Lua-2C2D72?logo=lua&logoColor=white)](https://www.lua.org)
+[![lint](https://github.com/0xPayne/nvim/actions/workflows/lint.yml/badge.svg)](https://github.com/0xPayne/nvim/actions/workflows/lint.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+<!-- Add a screenshot: save it as assets/screenshot.png and uncomment the line below -->
+<!-- ![Screenshot](assets/screenshot.png) -->
+
+</div>
+
+## Features
+
+- **LSP** via `nvim-lspconfig` + [Mason](https://github.com/mason-org/mason.nvim): Lua, C/C++, Java, Python, Haskell, LaTeX
+- **Completion** with `nvim-cmp`, LuaSnip and lspkind icons
+- **Treesitter** highlighting (`main` branch) with automatic fallback to regular syntax
+- **Navigation** with Telescope, Harpoon 2 and Oil
+- **LaTeX** writing with VimTeX (latexmk + Skim) and spell check
+- **Diagnostics** with Trouble
+- **Claude Code** integration via `claudecode.nvim`
+- **LeetCode** in the editor via `leetcode.nvim`, with C++ imports injected
+- **Floating terminal**: a small custom plugin (`plugin/zshfloat.lua`)
+- **OneDark (darker)** theme with Monokai-style syntax colors and a transparent background
+
+## Requirements
+
+| Dependency | Why |
+| --- | --- |
+| [Neovim 0.11+](https://github.com/neovim/neovim/releases) | Uses the `vim.lsp.config` API |
+| `git` | Plugin management |
+| [`ripgrep`](https://github.com/BurntSushi/ripgrep) | Telescope live grep |
+| A C compiler + [`tree-sitter` CLI](https://github.com/tree-sitter/tree-sitter) | Building Treesitter parsers |
+| A [Nerd Font](https://www.nerdfonts.com/) | Icons |
+| *Optional:* a LaTeX distribution + [Skim](https://skim-app.sourceforge.io/) | VimTeX compiling and viewing |
 
 ## Installation
-    
-### Steps
 
-1. **Install dependencies.**
-    
-    **MacOS / Linux:** (Using [Homebrew](https://brew.sh/) or your preferred package manager)
-    ```
-    brew install git ripgrep
-    ```
+**1. Install dependencies**
 
-    **Windows:** (Using [Scoop](https://scoop.sh/) or your preferred package manager)
-    ```
-    scoop install git ripgrep
-    ```
+```sh
+# macOS / Linux (Homebrew)
+brew install neovim git ripgrep tree-sitter-cli
 
-2. **Copy config files.**
+# Windows (Scoop)
+scoop install neovim git ripgrep tree-sitter
+```
 
-    **MacOS / Linux:**
-    ```
-    git clone https://github.com/Paynecoder/nvim.git ~/.config/nvim  
-    ```
+**2. Back up any existing config, then clone**
 
-    **Windows:**
-    ```
-    git clone https://github.com/Paynecoder/nvim.git ~/AppData/Local/nvim/  
-    ```
+```sh
+# macOS / Linux
+mv ~/.config/nvim ~/.config/nvim.bak 2>/dev/null
+git clone https://github.com/0xPayne/nvim.git ~/.config/nvim
+```
 
-3. **Launch neovim.**
-   ```
-   nvim .
-   ```
+```powershell
+# Windows (PowerShell)
+Move-Item $env:LOCALAPPDATA\nvim $env:LOCALAPPDATA\nvim.bak -ErrorAction SilentlyContinue
+git clone https://github.com/0xPayne/nvim.git $env:LOCALAPPDATA\nvim
+```
 
-4. **Delete git tracking from new nvim/ directory.** 
-   ```
-   rm .\.git\ 
-   ```
+**3. Launch Neovim**
+
+```sh
+nvim
+```
+
+lazy.nvim bootstraps itself and installs every plugin at the versions pinned in `lazy-lock.json`. Run `:Mason` to install language servers.
+
+> [!TIP]
+> To make the config your own instead of tracking this repo, delete the `.git` folder inside the cloned directory.
+
+## Structure
+
+```
+nvim/
+├── init.lua               # Entry point
+├── lazy-lock.json         # Pinned plugin versions
+├── lua/
+│   ├── config/
+│   │   ├── options.lua    # Editor options
+│   │   ├── keybinds.lua   # Global keymaps
+│   │   └── lazy.lua       # lazy.nvim bootstrap
+│   └── plugins/           # One file per plugin spec
+└── plugin/
+    └── zshfloat.lua       # Floating terminal
+```
 
 ## Keybinds
 
-### General Keybinds
+`<leader>` is <kbd>Space</kbd>.
 
-| Keybind        | Description                          |
-| -------------- | ------------------------------------ |
-| `<leader>`     | Set to `" "` (space)                 |
-| `<leader>cd`   | Open oil file explorer               | 
-| `<leader>tt`   | Open floating terminal window        |
----
+<details open>
+<summary><b>General</b></summary>
 
-### Telescope 
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `<leader>cd` | n | Open Oil file explorer |
+| `<leader>tt` | n | Toggle floating terminal |
+| `<Esc><Esc>` | t | Exit terminal mode |
+| `<C-c>` | v | Copy to system clipboard |
+| `<leader>ss` | n | Toggle spell check |
 
-| Keybind        | Description                 |
-| -------------- | --------------------------- |
-| `<leader>ff`   | Find files                  |
-| `<leader>fg`   | Live grep                   |
-| `<leader>fb`   | List open buffers           |
-| `<leader>fh`   | Help tags                   |
+</details>
 
-### Harpoon 
+<details>
+<summary><b>Telescope</b></summary>
 
-| Keybind        | Description                               |
-| -------------- | ----------------------------------------- |
-| `<leader>a`    | Add current file to Harpoon list          |
-| `<C-e>`        | Toggle Harpoon quick menu                 |
-| `<C-p>`        | Go to previous Harpoon file               |
-| `<C-n>`        | Go to next Harpoon file                   |
+| Keys | Action |
+| --- | --- |
+| `<leader>ff` | Find files |
+| `<leader>fg` | Live grep |
+| `<leader>fb` | Open buffers |
+| `<leader>fh` | Help tags |
 
-### LSP 
+</details>
 
-| Keybind        | Description                               |
-| -------------- | ----------------------------------------- |
-| `<leader>cl`   | Format current file                       |
+<details>
+<summary><b>Harpoon</b></summary>
 
-### Trouble 
+| Keys | Action |
+| --- | --- |
+| `<leader>h` | Add file to Harpoon |
+| `<C-e>` | Toggle Harpoon menu |
+| `<C-p>` | Previous Harpoon file |
+| `<C-n>` | Next Harpoon file |
 
-| Keybind        | Description                               |
-| -------------- | ----------------------------------------- |
-| `<leader>xx`   | Open trouble diagnostics menu
+</details>
 
-### VimTex 
+<details>
+<summary><b>LSP & Completion</b></summary>
 
-| Keybind        | Description                               |
-| -------------- | ----------------------------------------- |
-| `<leader>lat`  | Compile and View                          |
-| `<leader>ss`   | Toggle Spell Check                        |
-| `z=`           | Open suggestions                          |
-| `zg`           | Add to Dictionary                         |
-| `gx`           | Open Selected PDF in Oil                  |
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `<leader>cl` | n | Format buffer |
+| `<C-Space>` | i | Trigger completion |
+| `<Tab>` / `<S-Tab>` | i | Next / previous item |
+| `<CR>` | i | Confirm completion |
+
+</details>
+
+<details>
+<summary><b>Trouble</b></summary>
+
+| Keys | Action |
+| --- | --- |
+| `<leader>xx` | Diagnostics |
+| `<leader>xX` | Buffer diagnostics |
+| `<leader>cs` | Symbols |
+| `<leader>xL` | Location list |
+| `<leader>xQ` | Quickfix list |
+
+</details>
+
+<details>
+<summary><b>VimTeX</b></summary>
+
+| Keys | Action |
+| --- | --- |
+| `<leader>lat` | Compile and view |
+| `z=` | Spelling suggestions |
+| `zg` | Add word to dictionary |
+| `gx` | Open the PDF under the cursor in Oil |
+
+</details>
+
+<details>
+<summary><b>Claude Code</b></summary>
+
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `<leader>ac` | n | Toggle Claude |
+| `<leader>af` | n | Focus Claude |
+| `<leader>ar` | n | Resume session |
+| `<leader>aC` | n | Continue session |
+| `<leader>am` | n | Select model |
+| `<leader>ab` | n | Add current buffer |
+| `<leader>as` | v | Send selection |
+| `<leader>aa` | n | Accept diff |
+| `<leader>ad` | n | Deny diff |
+
+</details>
+
+<details>
+<summary><b>LeetCode</b></summary>
+
+Start with `nvim leetcode.nvim`, then use `:Leet` commands.
+
+</details>
+
+## License
+
+[MIT](LICENSE)
