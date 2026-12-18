@@ -19,7 +19,7 @@ A minimal, fast Neovim configuration built on [lazy.nvim](https://github.com/fol
 - **Completion** with `nvim-cmp`, LuaSnip and lspkind icons
 - **Treesitter** highlighting (`main` branch) with automatic fallback to regular syntax
 - **Navigation** with Telescope, Harpoon 2 and Oil
-- **LaTeX** writing with VimTeX (latexmk + Skim) and spell check
+- **LaTeX** writing with VimTeX (latexmk, Skim on macOS or the OS default PDF viewer) and spell check
 - **Diagnostics** with Trouble
 - **Claude Code** integration via `claudecode.nvim`
 - **LeetCode** in the editor via `leetcode.nvim`, with C++ imports injected
@@ -35,7 +35,9 @@ A minimal, fast Neovim configuration built on [lazy.nvim](https://github.com/fol
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | Telescope live grep |
 | A C compiler + [`tree-sitter` CLI](https://github.com/tree-sitter/tree-sitter) | Building Treesitter parsers |
 | A [Nerd Font](https://www.nerdfonts.com/) | Icons |
-| *Optional:* a LaTeX distribution + [Skim](https://skim-app.sourceforge.io/) | VimTeX compiling and viewing |
+| *Optional:* a LaTeX distribution | VimTeX compiling |
+| *Optional:* [Skim](https://skim-app.sourceforge.io/) (macOS) | PDF viewing with SyncTeX. Without it, PDFs open in the OS default viewer |
+| *Linux only:* `xclip`, `xsel` or `wl-clipboard` | System clipboard (`<C-c>` copy) |
 
 ## Installation
 
