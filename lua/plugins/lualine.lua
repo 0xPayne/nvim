@@ -5,7 +5,8 @@ return {
       "nvim-tree/nvim-web-devicons",
     },
     opts = {
-      theme = "onedark",
+      options = { theme = "onedark" },
+      extensions = { "neo-tree" },
     },
   },
 }
