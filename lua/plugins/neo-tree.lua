@@ -25,7 +25,26 @@ return {
       follow_current_file = { enabled = true },
       hijack_netrw_behavior = "open_default",
       filtered_items = {
-        never_show = { ".DS_Store" },
+        hide_dotfiles = false,
+        never_show = {
+          ".git",
+          -- macOS metadata
+          ".DS_Store",
+          ".AppleDouble",
+          ".LSOverride",
+          ".Spotlight-V100",
+          ".Trashes",
+          ".fseventsd",
+          ".TemporaryItems",
+          ".DocumentRevisions-V100",
+          ".VolumeIcon.icns",
+          -- Windows metadata
+          "Thumbs.db",
+          "desktop.ini",
+        },
+        never_show_by_pattern = {
+          "._*", -- macOS resource forks on non-HFS volumes
+        },
       },
     },
   },
