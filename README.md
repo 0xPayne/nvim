@@ -18,10 +18,12 @@ A minimal, fast Neovim configuration built on [lazy.nvim](https://github.com/fol
 - **LSP** via `nvim-lspconfig` + [Mason](https://github.com/mason-org/mason.nvim): Lua, C/C++, Java, Python, Haskell, LaTeX
 - **Completion** with `nvim-cmp`, LuaSnip and lspkind icons
 - **Treesitter** highlighting (`main` branch) with automatic fallback to regular syntax
-- **Navigation** with Telescope, Harpoon 2 and Oil
+- **IDE layout**: [Neo-tree](https://github.com/nvim-neo-tree/neo-tree.nvim) file tree on the left, code in the middle, Claude Code on the right
+- **Live file tree** that updates as you or Claude create, delete or rename files, plus open buffers that reload when a file changes on disk
+- **Navigation** with Telescope, Harpoon 2 and Oil (floating, for bulk renames)
 - **LaTeX** writing with VimTeX (latexmk + Skim) and spell check
 - **Diagnostics** with Trouble
-- **Claude Code** integration via `claudecode.nvim`
+- **Claude Code** integration via `claudecode.nvim`: diffs, sending selections and files, and pane navigation without leaving the terminal
 - **LeetCode** in the editor via `leetcode.nvim`, with C++ imports injected
 - **Floating terminal**: a small custom plugin (`plugin/zshfloat.lua`)
 - **OneDark (darker)** theme with Monokai-style syntax colors and a transparent background
@@ -90,6 +92,21 @@ nvim/
     └── zshfloat.lua       # Floating terminal
 ```
 
+## IDE layout
+
+```
+┌──────────┬──────────────────────┬──────────────┐
+│ Neo-tree │ code                 │ Claude Code  │
+│          │                      │              │
+└──────────┴──────────────────────┴──────────────┘
+```
+
+- `nvim` or `nvim <dir>` opens the file tree beside an empty editor. `nvim <file>` opens just the file, so quick edits and `git commit` stay uncluttered.
+- <kbd>Space</kbd> <kbd>a</kbd> <kbd>i</kbd> opens the full layout and puts you in Claude.
+- <kbd>Ctrl</kbd>+<kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd> moves between panes, including straight out of the Claude terminal.
+- The tree watches the file system, so files Claude creates or deletes show up immediately, and it follows the file you're editing.
+- Open buffers reload within a second when a file changes on disk (e.g. edits Claude makes in auto-accept mode). A buffer with unsaved changes asks before reloading.
+
 ## Keybinds
 
 `<leader>` is <kbd>Space</kbd>.
@@ -99,11 +116,41 @@ nvim/
 
 | Keys | Mode | Action |
 | --- | --- | --- |
-| `<leader>cd` | n | Open Oil file explorer |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | n | Move to the window left / below / above / right |
+| `<leader>cd` | n | Open Oil in a floating window |
 | `<leader>tt` | n | Toggle floating terminal |
 | `<Esc><Esc>` | t | Exit terminal mode |
 | `<C-c>` | v | Copy to system clipboard |
 | `<leader>ss` | n | Toggle spell check |
+
+</details>
+
+<details open>
+<summary><b>File tree (Neo-tree)</b></summary>
+
+| Keys | Action |
+| --- | --- |
+| `<leader>e` | Toggle file tree |
+| `<leader>E` | Reveal current file in the tree |
+
+Inside the tree:
+
+| Keys | Action |
+| --- | --- |
+| `<CR>` | Open file / expand folder |
+| `s` / `S` | Open in vertical / horizontal split |
+| `P` | Toggle preview |
+| `a` / `A` | Add file / folder (end a name with `/` to make a folder) |
+| `d` | Delete |
+| `r` | Rename |
+| `c` / `m` | Copy / move |
+| `y` / `x` / `p` | Copy / cut / paste to clipboard |
+| `H` | Toggle hidden (dot and gitignored) files |
+| `/` | Fuzzy filter |
+| `.` / `<BS>` | Set root / go up a directory |
+| `R` | Refresh |
+| `<leader>as` | Add file (or visual selection of files) to Claude |
+| `?` | Show all tree keybinds |
 
 </details>
 
@@ -151,6 +198,7 @@ nvim/
 | `<leader>xx` | Diagnostics |
 | `<leader>xX` | Buffer diagnostics |
 | `<leader>cs` | Symbols |
+| `<leader>xl` | LSP definitions / references |
 | `<leader>xL` | Location list |
 | `<leader>xQ` | Quickfix list |
 
@@ -173,15 +221,21 @@ nvim/
 
 | Keys | Mode | Action |
 | --- | --- | --- |
+| `<leader>ai` | n | Open the IDE layout (tree + Claude) and focus Claude |
 | `<leader>ac` | n | Toggle Claude |
 | `<leader>af` | n | Focus Claude |
 | `<leader>ar` | n | Resume session |
 | `<leader>aC` | n | Continue session |
 | `<leader>am` | n | Select model |
 | `<leader>ab` | n | Add current buffer |
-| `<leader>as` | v | Send selection |
+| `<leader>as` | v | Send selection (and focus Claude) |
+| `<leader>as` | n (tree / Oil) | Add file under the cursor |
 | `<leader>aa` | n | Accept diff |
 | `<leader>ad` | n | Deny diff |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | t (Claude) | Leave the Claude terminal for the window in that direction |
+| `<S-CR>` | t (Claude) | New line in the prompt |
+
+The integration starts on launch, so running `claude` in another terminal and typing `/ide` also connects to this Neovim.
 
 </details>
 

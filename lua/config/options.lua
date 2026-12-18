@@ -10,3 +10,15 @@ vim.o.wildignore = vim.o.wildignore .. ",.DS_Store"
 
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
+
+-- Reload buffers changed on disk (e.g. by Claude) without leaving Neovim.
+vim.opt.autoread = true
+vim.uv.new_timer():start(
+  1000,
+  1000,
+  vim.schedule_wrap(function()
+    if vim.fn.mode() ~= "c" and vim.fn.getcmdwintype() == "" then
+      vim.cmd("silent! checktime")
+    end
+  end)
+)
