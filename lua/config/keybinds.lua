@@ -2,8 +2,9 @@ vim.g.mapleader = " "
 
 local map = vim.keymap.set
 
--- Clipboard
-map("v", "<C-c>", '"+y', { silent = true, desc = "Copy to system clipboard" })
+-- Clipboard: y/p use the system clipboard (options.lua); x/X shouldn't overwrite it
+map("n", "x", '"_x', { desc = "Delete char (keep clipboard)" })
+map("n", "X", '"_X', { desc = "Delete char before (keep clipboard)" })
 
 -- Windows: move between tree | code | Claude (Claude's terminal maps live in claudecode.lua)
 map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
