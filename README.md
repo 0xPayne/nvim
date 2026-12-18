@@ -122,8 +122,26 @@ nvim/
 | `<leader>cd` | n | Open Oil in a floating window |
 | `<leader>tt` | n | Toggle floating terminal |
 | `<Esc><Esc>` | t | Exit terminal mode |
-| `<C-c>` | v | Copy to system clipboard |
 | `<leader>ss` | n | Toggle spell check |
+
+</details>
+
+<details open>
+<summary><b>Copy & paste</b></summary>
+
+`y` and `p` use the macOS clipboard (`clipboard=unnamedplus`), so yanking in Neovim and pasting elsewhere works both ways. Yanked text flashes so you can see the copy happened.
+
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `y` / `yy` | n, v | Copy to the system clipboard |
+| `p` / `P` | n | Paste after / before the cursor |
+| `P` | v | Replace the selection and keep the clipboard (`p` swaps the replaced text into it) |
+| `x` / `X` | n | Delete a character without touching the clipboard |
+| <kbd>Cmd</kbd>+<kbd>V</kbd> | any | Paste from the terminal, including into the Claude prompt |
+
+**Copying from the Claude pane:** drag over the text with the mouse, or press `<Esc><Esc>` and select with `v`, then press `y`. Don't use <kbd>Ctrl</kbd>+<kbd>C</kbd> there, because it interrupts Claude. Press `i` to go back to typing.
+
+`d`, `c` and `s` still put what they remove on the clipboard, like a cut.
 
 </details>
 
