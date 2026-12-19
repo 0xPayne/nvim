@@ -2,7 +2,7 @@
 
 # nvim
 
-A minimal, fast Neovim configuration built on [lazy.nvim](https://github.com/folke/lazy.nvim).
+My Neovim config.
 
 [![Neovim](https://img.shields.io/badge/Neovim-0.11%2B-57A143?logo=neovim&logoColor=white)](https://neovim.io)
 [![Lua](https://img.shields.io/badge/Lua-2C2D72?logo=lua&logoColor=white)](https://www.lua.org)
