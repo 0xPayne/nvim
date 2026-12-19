@@ -11,14 +11,14 @@ return {
     "navarasu/onedark.nvim",
     priority = 1000,
     config = function()
-      require("onedark").setup({ style = "darker" })
+      require("onedark").setup({ style = "darker", code_style = { functions = "italic" } })
       require("onedark").load()
       enable_transparency()
       local syntax = {
         ["@keyword"] = "#F92672", -- pink
         ["@operator"] = "#F92672",
-        ["@function"] = "#A6E22E", -- green
-        ["@function.builtin"] = "#66D9EF",
+        ["@function"] = { fg = "#A6E22E", italic = true }, -- green
+        ["@function.builtin"] = { fg = "#66D9EF", italic = true },
         ["@type"] = "#66D9EF", -- cyan
         ["@variable.parameter"] = "#FD971F", -- orange
         ["@string"] = "#E6DB74", -- yellow
@@ -28,8 +28,8 @@ return {
         ["@comment"] = "#88846F",
       }
 
-      for group, color in pairs(syntax) do
-        vim.api.nvim_set_hl(0, group, { fg = color })
+      for group, spec in pairs(syntax) do
+        vim.api.nvim_set_hl(0, group, type(spec) == "table" and spec or { fg = spec })
       end
     end,
   },
